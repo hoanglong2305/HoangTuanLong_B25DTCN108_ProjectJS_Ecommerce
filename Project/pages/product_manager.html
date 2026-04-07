@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý sản phẩm</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/product_manager.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="navigation">
+            <div class="logo"><i class="fas fa-fire"></i> <strong>Ecommerce</strong></div>
+            <nav class="menu">
+                <div class="menu-item"><img src="../assets/Icon/32px/home.png" alt=""> <a href="dashboard.html"
+                        style="text-decoration: none; color: #637381;">Thống kê</a></div>
+                <div class="menu-item active"><img src="../assets/Icon/32px/Vector.png" alt=""> <a
+                        href="category_manager.html" style="text-decoration: none; color: #637381;">Danh mục</a></div>
+                <div class="menu-item"><img src="../assets/Icon/32px/folder.png" alt=""> <a href="product_manager.html"
+                        style="text-decoration: none; color: #637381;">Sản phẩm</a></div>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <i class="far fa-bell"></i>
+                <div class="user-menu-container">
+                    <img src="../assets/images/product/avatar.png" alt="User" class="avatar-toggle">
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="dropdown-item" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Log out</div>
+                    </div>
+                </div>
+            </header>
+            <hr>
+            <section class="content-header">
+                <h2>Sản phẩm</h2>
+                <button class="btn-add" onclick="openModalAdd()">Thêm mới sản phẩm</button>
+            </section>
+
+            <section class="filter-bar">
+                <div class="select_bar">
+                    <select id="status-select" class="status-select">
+                        <option value="all">Tất cả trạng thái</option>
+                        <option value="ACTIVE">Đang hoạt động</option>
+                        <option value="INACTIVE">Ngừng hoạt động</option>
+                    </select>
+                </div>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Tìm kiếm sản phẩm theo tên"
+                        oninput="handleSearch()">
+                    <i class="fas fa-search"></i>
+                </div>
+            </section>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Mã SP</th>
+                        <th onclick="handleSort('product_name')" style="cursor:pointer">Tên sản phẩm <i
+                                class="fas fa-sort"></i></th>
+                        <th onclick="handleSort('price')" style="cursor:pointer">Giá <i class="fas fa-sort"></i></th>
+                        <th>Số lượng</th>
+                        <th>Giảm giá</th>
+                        <th>Trạng thái</th>
+                        <th>Chức năng</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody"></tbody>
+            </table>
+
+            <div class="pagination" id="pagination"></div>
+        </main>
+    </div>
+
+    <!-- Modal Thêm Sản Phẩm -->
+    <div class="modal-add-overlay" id="modal-add-overlay">
+        <div class="form_product_container">
+            <div class="title_frame">
+                <p>Thêm mới sản phẩm</p>
+                <i class="fas fa-times close-icon" onclick="closeModalAdd()"></i>
+            </div>
+
+            <div class="frameAdd">
+                <!-- Hàng 1: Mã và Tên -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Mã sản phẩm <span style="color: red;">*</span></label>
+                        <input type="text" id="add-product-code" placeholder="Nhập mã sản phẩm">
+                    </div>
+                    <div class="form-group">
+                        <label>Tên sản phẩm <span style="color: red;">*</span></label>
+                        <input type="text" id="add-product-name" placeholder="Nhập tên sản phẩm">
+                    </div>
+                </div>
+
+                <!-- Hàng 2: Danh mục và Trạng thái -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Danh mục <span style="color: red;">*</span></label>
+                        <select id="add-product-category">
+                            <option value="1">Điện thoại</option>
+                            <option value="2">Laptop</option>
+                            <option value="3">Phụ kiện</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Trạng thái</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="status-prod" value="ACTIVE" checked> Đang hoạt động</label>
+                            <label><input type="radio" name="status-prod" value="INACTIVE"> Ngừng hoạt động</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hàng 3: Số lượng, Giá, Giảm giá -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Số lượng</label>
+                        <input type="number" id="add-product-stock" value="1" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Giá</label>
+                        <input type="number" id="add-product-price" placeholder="10.000.000">
+                    </div>
+                    <div class="form-group">
+                        <label>Giảm giá</label>
+                        <input type="number" id="add-product-discount" placeholder="10">
+                    </div>
+                </div>
+
+                <!-- Hàng 4: Hình ảnh -->
+                <div class="form-group">
+                    <label>Hình ảnh <span style="color: red;">*</span></label>
+                    <input type="text" id="add-product-image" placeholder="Dán link hình ảnh tại đây">
+                </div>
+
+                <!-- Hàng 5: Chi tiết -->
+                <div class="form-group">
+                    <label>Chi tiết sản phẩm</label>
+                    <textarea id="add-product-desc" rows="4" placeholder="Nhập mô tả sản phẩm..."></textarea>
+                </div>
+            </div>
+
+            <div class="btn">
+                <button class="btn-cancel" onclick="closeModalAdd()">Hủy</button>
+                <button class="btn-submit" onclick="handleAddProduct()">Thêm</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+    <script src="../js/product_manager.js"></script>
+</body>
+
+</html>

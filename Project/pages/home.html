@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang chủ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="../css/home.css    ">
+</head>
+
+<body>
+    <div class="home">
+        <div class="header">
+            <div class="header-top">
+                <img src="../assets/images/Logo.png" alt="" style="width: 96px; height: 28px; opacity: 1;">
+                <div class="search_bar">
+                    <img src="../assets/Icon/32px/Search.png" alt="">
+                    <input type="text" placeholder="Tìm kiếm">
+                </div>
+                <div class="nav_bar">
+                    <a href="#" class="nav_item">Trang chủ</a>
+                    <a href="#" class="nav_item" style="opacity: 50%;">Giới thiệu</a>
+                    <a href="#" class="nav_item" style="opacity: 50%;">Liên hệ</a>
+                </div>
+                <div class="nav_icon">
+                    <div class="icon"><img src="../assets/Icon/32px/Favorites.png" alt=""></div>
+                    <div class="icon"><img src="../assets/Icon/32px/Cart.png" alt="" style="width: 32px; height: 32px;">
+                    </div>
+                    <div class="profile_container">
+                        <div class="icon">
+                            <img src="../assets/Icon/32px/User.png" alt="" id="avt">
+                        </div>
+                        <div class="dropdown_account">
+                            <!-- <button class="logout-btn"><a href="dashboard.html" style="text-decoration: none; color: black;">Dashboard</a></button> -->
+                            <button class="logout-btn" onclick="logOut(event)">Log out</button>
+                            <!-- Modal xác nhận đăng xuất -->
+                            <div id="logoutModal" class="modal">
+                                <div class="modal-content">
+                                    <h3>Xác nhận đăng xuất</h3>
+                                    <p>Bạn có chắc chắn muốn đăng xuất không?</p>
+                                    <div class="modal-buttons">
+                                        <button class="btn-cancel" onclick="closeModal()">Hủy</button>
+                                        <button class="btn-confirm" onclick="confirmLogOut()">Đăng xuất</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="subnav">
+                <div class="subnav-container">
+                    <div><i class="fa-solid fa-mobile-screen-button"></i> Điện thoại</div>
+                    <div><img src="../assets/Icon/24px/laptop.png" alt=""
+                            style="opacity: 50%; width: 15px; height: 15px;"> Laptop</div>
+                    <div><img src="../assets/Icon/24px/gamepad.png" alt="" style="opacity: 50%;"> Đồng hồ thông minh
+                    </div>
+                    <div><img src="../assets/Icon/24px/Cameras.png" alt="" style="width:20px ; height:20px ;"> Cameras
+                    </div>
+                    <div><i class="fa-regular fa-headphones"></i> Tai nghe</div>
+                    <div><img src="../assets/Icon/24px/gamepad.png" alt="" style="opacity: 50%;"> Gaming</div>
+                </div>
+            </div>
+        </div>
+        <div class="banner">
+            <div class="content">
+                <div class="title">
+                    <h3>Đột phá công nghệ</h3>
+                    <h1>IPhone 14 <span class="pro">Pro</span></h1>
+                    <p>Được tạo ra để thay đổi mọi thứ để tốt hơn. Cho tất cả mọi người</p>
+                </div>
+                <button>Mua ngay</button>
+            </div>
+            <div class="iphone_image">
+                <img src="../assets/images/banner/Iphone Image.png" alt="">
+            </div>
+        </div>
+        <div class="category">
+            <div class="top">
+                <h3>Danh mục sản phẩm</h3>
+                <div class="arrow">
+                    <div class="arrow_icon"><img src="../assets/Icon/32px/Arrow-left.png" alt=""></div>
+                    <div class="arrow_icon"><img src="../assets/Icon/32px/Arrow-right.png" alt=""></div>
+                </div>
+            </div>
+            <div class="cate_list">
+                <div class="category_card">Điện thoại</div>
+                <div class="category_card">Đồng hồ</div>
+                <div class="category_card">Cameras</div>
+                <div class="category_card">Tai nghe</div>
+                <div class="category_card">Máy tính</div>
+                <div class="category_card">Gaming</div>
+            </div>
+        </div>
+        <div class="products">
+            <div class="tags">
+                <div class="select">
+                    <span>New Arrival</span>
+                </div>
+                <span>Bestseller</span>
+                <span>Featured Products</span>
+            </div>
+            <div class="products_grid">
+                <div class="row">
+                    <div class="pair">
+                        <div class="product_card">
+                            <div class="top_section">
+                                <img src="../assets/Icon/32px/Like.png" alt="">
+                            </div>
+                            <img src="../assets/images/product/Iphone 14 pro 1.png" alt="iphone14pro">
+                            <div class="TextnIcon">
+                                <div class="info">
+                                    <p>Apple iPhone 14 Pro Max
+                                        128GB Deep Purple
+                                    </p>
+                                    <span>$900</span>
+                                </div>
+                                <button>Mua ngay</button>
+                            </div>
+                        </div>
+                        <div class="product_card">
+                            <div class="top_section">
+                                <img src="../assets/Icon/32px/Like.png" alt="">
+                            </div>
+                            <img src="../assets/images/product/Blackmagic Pocket Cinema Camera 6k.png" alt="
+                                blackmagicCam">
+                            <div class="TextnIcon">
+                                <div class="info">
+                                    <p>Blackmagic Pocket Cinema Camera 6k
+                                    </p>
+                                    <span>$2535</span>
+                                </div>
+                                <button>Mua ngay</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pair">
+                        <div class="product_card">
+                            <div class="top_section">
+                                <img src="../assets/Icon/32px/Like.png" alt="">
+                            </div>
+                            <img src="../assets/images/product/Apple Watch Series 9 GPS 41mm Starlight Aluminium.png"
+                                alt="Apple-Watch-9-GPS">
+                            <div class="TextnIcon">
+                                <div class="info">
+                                    <p>Apple Watch Series 9 GPS 41mm Starlight Aluminium
+                                    </p>
+                                    <span>$399</span>
+                                </div>
+                                <button>Mua ngay</button>
+                            </div>
+                        </div>
+                        <div class="product_card">
+                            <div class="top_section"><img src="../assets/Icon/32px/Like.png" alt=""></div>
+                            <img src="../assets/images/product/AirPods Max Silver.png" alt="Airpods-Silver">
+                            <div class="TextnIcon">
+                                <div class="info">
+                                    <p>AirPods Max Silver
+                                    </p>
+                                    <span>$549</span>
+                                </div>
+                                <button>Mua ngay</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="pair">
+                        <div class="product_card">
+                            <div class="top_section"><img src="../assets/Icon/32px/Like.png" alt=""></div>
+                            <img src="../assets/images/product/Samsung Galaxy Watch6 Classic 47mm Black.png"
+                                alt="Samsung-galaxy-watch6">
+                            <div class="TextnIcon">
+                                <div class="info">
+                                    <p>Samsung Galaxy Watch6 Classic 47mm Black
+                                    </p>
+                                    <span>$369</span>
+                                </div>
+                                <button>Mua ngay</button>
+                            </div>
+                        </div>
+                        <div class="product_card">
+                            <div class="top_section"><img src="../assets/Icon/32px/Favorite_duotone.png" alt=""></div>
+                            <img src="../assets/images/product/Galaxy Z Fold5 Unlocked  256GB  Phantom Black.png"
+                                alt="galaxy-z-fold5">
+                            <div class="TextnIcon">
+                                <div class="info">
+                                    <p>Galaxy Z Fold5 Unlocked | 256GB | Phantom Black
+                                    </p>
+                                    <span>$1799</span>
+                                </div>
+                                <button>Mua ngay</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pair">
+                        <div class="product_card">
+                            <div class="top_section"><img src="../assets/Icon/32px/Like.png" alt=""></div>
+                            <img src="../assets/images/product/Galaxy Buds FE Garphite.png" alt="Galaxy-buds-FE">
+                            <div class="TextnIcon">
+                                <div class="info">
+                                    <p>Galaxy Buds FE
+                                        Graphite
+                                    </p>
+                                    <span>$99.99</span>
+                                </div>
+                                <button>Mua ngay</button>
+                            </div>
+                        </div>
+                        <div class="product_card">
+                            <div class="top_section"><img src="../assets/Icon/32px/Like.png" alt=""></div>
+                            <img src="../assets/images/product/Apple iPad 9 10.2 64GB Wi-Fi Silver (MK2L3) 2021.png"
+                                alt="apple-ipad-9">
+                            <div class="TextnIcon">
+                                <div class="info">
+                                    <p>Apple iPad 9 10.2" 64GB Wi-Fi Silver (MK2L3) 2021
+                                    </p>
+                                    <span>$398</span>
+                                </div>
+                                <button>Mua ngay</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="discount_product">
+            <h3>Sản phẩm giảm giá</h3>
+            <div class="row">
+                <div class="pair">
+                    <div class="product_cart">
+                        <div class="top_section"><img src="../assets/Icon/32px/Like.png" alt=""></div>
+                        <img src="../assets/images/product/Iphone 14 pro 1.png" alt="iphone14pro">
+                        <div class="TextnIcon">
+                            <div class="info">
+                                <p>Apple iPhone 14 Pro 512GB Gold (MQ233)
+                                </p>
+                                <span>$1437</span>
+                            </div>
+                            <button>Mua ngay</button>
+                        </div>
+                    </div>
+                    <div class="product_cart">
+                        <div class="top_section"><img src="../assets/Icon/32px/Like.png" alt=""></div>
+                        <img src="../assets/images/product/AirPods Max Silver.png" alt="air-pod-max-silver">
+                        <div class="TextnIcon">
+                            <div class="info">
+                                <p>AirPods Max Silver
+                                </p>
+                                <span>$549</span>
+                            </div>
+                            <button>Mua ngay</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="pair">
+                    <div class="product_cart">
+                        <div class="top_section"><img src="../assets/Icon/32px/Like.png" alt=""></div>
+                        <img src="../assets/images/product/Apple Watch Series 9 GPS 41mm Starlight Aluminium.png"
+                            alt="apple-watch-series-9GPS">
+                        <div class="TextnIcon">
+                            <div class="info">
+                                <p>Apple Watch Series 9 GPS 41mm Starlight Aluminium
+                                </p>
+                                <span>$399</span>
+                            </div>
+                            <button>Mua ngay</button>
+                        </div>
+                    </div>
+                    <div class="product_cart">
+                        <div class="top_section"><img src="../assets/Icon/32px/Like.png" alt=""></div>
+                        <img src="../assets/images/product/Apple iPhone 14 Pro 1TB Gold (MQ2V3).png"
+                            alt="iphone-14-pro-1TB">
+                        <div class="TextnIcon">
+                            <div class="info">
+                                <p>Apple iPhone 14 Pro 1TB Gold (MQ2V3)
+                                </p>
+                                <span>$1499</span>
+                            </div>
+                            <button>Mua ngay</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="banner2">
+            <div class="content">
+                <h2>Ưu đãi mùa hè</h2>
+                <p>Nhanh tay săn đón các sản phẩm chất lượng</p>
+                <button>Mua ngay</button>
+            </div>
+            <div class="banner_product">
+                <img src="../assets/images/banner/image 18.png" alt="">
+                <img src="../assets/images/banner/image 6.png" alt="">
+                <img src="../assets/images/banner/image 7.png" alt="">
+                <img src="../assets/images/banner/image 8.png" alt="">
+                <img src="../assets/images/banner/jbl_jr_310bt_blue 1.png" alt="">
+            </div>
+        </div>
+        <div class="footer">
+            <div class="info">
+                <div class="LogonText">
+                    <img src="../assets/images/white_Logo.png" alt="">
+                    <p>Chúng tôi cung cấp các sản phẩm công nghệ, giúp khách hàng thỏa sức trải nghiệm các dịch vụ, tiện
+                        ích nhanh chóng hiệu quả. </p>
+                </div>
+                <div class="footer_navigation">
+                    <div class="section">
+                        <p>Dịch vụ</p>
+                        <a href="#">Chương trình khuyến mãi</a>
+                        <a href="#">Gift cards</a>
+                        <a href="#">Tín dụng và thanh toán</a>
+                        <a href="#">Dịch vụ hợp đồng</a>
+                        <a href="#">Ví tiền điện tử</a>
+                        <a href="#">Thanh toán</a>
+                    </div>
+                    <div class="section">
+                        <p>Hỗ trợ cho người mua</p>
+                        <a href="">Tìm kiếm đơn đặt hàng</a>
+                        <a href="">Điều khoản giao hàng</a>
+                        <a href="">Trao đổi và trả hàng</a>
+                        <a href="">Chính sách bảo hành</a>
+                        <a href="">Câu hỏi thường gặp</a>
+                        <a href="">Chính sách và điều khoản</a>
+                    </div>
+                </div>
+            </div>
+            <div class="social_icon">
+                <div class="iSocial">
+                    <img src="../assets/Icon/16px/Twitter.png" alt="">
+                </div>
+                <div class="iSocial">
+                    <img src="../assets/Icon/16px/facebook.png" alt="">
+                </div>
+                <div class="iSocial">
+                    <img src="../assets/Icon/16px/tiktok.png" alt="">
+                </div>
+                <div class="iSocial">
+                    <img src="../assets/Icon/16px/Instagram.png" alt="">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="toast-container"></div>
+    <script>
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast success';
+            toast.innerHTML = `
+        <i class="fas fa-check-circle" style="color: #2ecc71;"></i>
+        <span>${message}</span>
+    `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        const logoutModal = document.getElementById('logoutModal');
+
+        function logOut(e) {
+            e.preventDefault();
+            logoutModal.style.display = "block";
+        }
+
+        function closeModal() {
+            logoutModal.style.display = "none";
+        }
+
+        function confirmLogOut() {
+            logoutModal.style.display = "none";
+            showToast("Đăng xuất thành công!");
+
+            setTimeout(() => {
+                window.location.href = "login.html";
+            }, 1500);
+        }
+
+        window.onclick = function (event) {
+            if (event.target == logoutModal) {
+                closeModal();
+            }
+        }
+
+    </script>
+</body>
+
+</html>

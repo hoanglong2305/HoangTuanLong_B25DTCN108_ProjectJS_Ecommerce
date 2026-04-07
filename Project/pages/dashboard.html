@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thống kê</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Inter", sans-serif;
+        }
+
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+            background-color: #fcfcfc;
+        }
+
+        .navigation {
+            width: 240px;
+            background-color: #F6F8F9;
+            padding: 20px 0;
+            border-right: 1px solid #eee;
+        }
+
+        .logo {
+            padding: 0 20px 30px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .fa-fire {
+            color: #ff4d4f;
+        }
+
+        .menu-item {
+            padding: 12px 20px;
+            color: #637381;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .menu-item:hover {
+            background-color: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 0 40px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 15px 0;
+            gap: 20px;
+        }
+
+        .header img {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+        }
+
+        hr {
+            margin-bottom: 20px;
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .user-menu-container {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 50px;
+            right: 0;
+            width: 200px;
+            background-color: white;
+            border: 1px solid #E5E7EB;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 0px;
+            display: none;
+            z-index: 1000;
+        }
+
+        .user-dropdown.show {
+            display: block;
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px;
+            border-radius: 6px;
+            transition: background 0.2s;
+            color: #374151;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .dropdown-item:hover {
+            background-color: #F9FAFB;
+        }
+
+        .logout-icon {
+            width: 20px;
+            height: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+        <aside class="navigation">
+            <div class="logo">
+                <i class="fas fa-fire"></i> <strong>Ecommerce</strong>
+            </div>
+            <nav class="menu">
+                <div class="menu-item"><img src="../assets/Icon/32px/home.png" alt=""> <a href="dashboard.html"
+                        style="text-decoration: none; color: #637381;">Thống kê</a></div>
+                <div class="menu-item active"><img src="../assets/Icon/32px/Vector.png" alt=""> <a
+                        href="category_manager.html" style="text-decoration: none; color: #637381;">Danh mục</a></div>
+                <div class="menu-item"><img src="../assets/Icon/32px/folder.png" alt=""> <a href="category_manager.html"
+                        style="text-decoration: none; color: #637381;">Sản phẩm</a></div>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="header">
+                <i class="far fa-bell"></i>
+                <div class="user-menu-container">
+                    <img src="../assets/images/product/avatar.png" alt="User" class="avatar-toggle">
+
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="dropdown-item" id="logoutBtn">
+                            <img src="../assets/Icon/32px/log_out.png" alt="logout" class="logout-icon"
+                                style="width: 12px; height: 12px;">
+                            <span>Log out</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <hr>
+            <h2>Thống kê</h2>
+            <script>
+                // logout event
+const avatar = document.querySelector('.avatar-toggle');
+const dropdown = document.getElementById('userDropdown');
+
+avatar.addEventListener('click', function (e) {
+    e.stopPropagation();
+    dropdown.classList.toggle('show');
+});
+
+window.addEventListener('click', function () {
+    if (dropdown.classList.contains('show')) {
+        dropdown.classList.remove('show');
+    }
+});
+
+const logoutBtn = document.getElementById('logoutBtn');
+
+logoutBtn.addEventListener('click', function () {
+
+    showToast("Đăng xuất thành công")
+    setTimeout(() => {
+        window.location.href = "login.html";
+    }, 1500);
+});
+
+//toast
+function showToast(message) {
+    const container = document.getElementById('toast-container');
+    const toast = document.createElement('div');
+    toast.className = 'toast success';
+    toast.innerHTML = `
+        <i class="fas fa-check-circle" style="color: #2ecc71;"></i>
+        <span>${message}</span>
+    `;
+
+    container.appendChild(toast);
+
+    setTimeout(() => {
+        toast.remove();
+    }, 3000);
+}
+            </script>
+</body>
+
+</html>
